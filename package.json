@@ -1,0 +1,62 @@
+{
+  "name": "@pfeiferio/checks",
+  "version": "1.0.0",
+  "description": "Deterministic validation primitives for common formats and constraints",
+  "license": "MIT",
+  "author": "Pascal Pfeifer <pascal@pfeifer.zone>",
+  "sideEffects": false,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "validation",
+    "runtime-validation",
+    "deterministic",
+    "normalization",
+    "typescript",
+    "assert",
+    "guard",
+    "backend",
+    "business-logic"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pfeiferio/checks.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pfeiferio/checks/issues"
+  },
+  "homepage": "https://github.com/pfeiferio/checks#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "npm run clean && tsc",
+    "clean": "rm -rf dist",
+    "test": "npm run build && node --test",
+    "test:coverage": "npm run build && node --test --experimental-test-coverage --test-coverage-exclude='test/**'",
+    "test:coverage:lcov": "npm run build && node --enable-source-maps --test --experimental-test-coverage --test-coverage-exclude='test/**' --test-reporter=lcov --test-reporter-destination=lcov.info"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.9",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@pfeiferio/check-primitives": "^1.0.1",
+    "@pfeiferio/time": "^1.0.4"
+  }
+}
